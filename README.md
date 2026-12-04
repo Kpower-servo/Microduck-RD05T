@@ -1,20 +1,96 @@
-﻿# Microduck-RD05T
+# Microduck-RD05T
 
-Kpower RD05T 15-DOF Microduck bipedal robot replication guide, BAM parameters, and RL training codebase (adapted from [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)).
+基于 [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck_rl) 开源项目适配 **Kpower RD05T**（15 自由度串口总线舵机）的双足机器人复刻指南、BAM 辨识参数与强化学习（RL）训练工程。
 
-## Directory Structure
+> **免责与来源说明**：机械几何与基础 RL 框架来自 Pollen Robotics，执行器建模来自 Rhoban / BAM；本项目补充了 Kpower RD05T 舵机适配、V55 BAM 辨识参数、中文全流程复刻教程及真机验证配置。
 
-- `training/` - Clean RL training workspace (`mjlab` + RD05T V55 BAM params, without local logs/caches).
-- `cad/` - *(Coming soon)* RD05T adapted 3D CAD/STL files & BOM.
-- `docs/` - *(Coming soon)* Assembly, OS flashing, calibration, and RL tutorials.
+---
 
-## Quick Start (Training)
+## 核心硬件与总线规格
+
+| 项目 | 规格 / 配置 |
+| :--- | :--- |
+| **执行器** | Kpower RD05T 串口总线舵机 × 15（DYNAMIXEL Protocol 2.0，统一波特率 **1 Mbps**） |
+| **姿态传感器** | `imu_to_dxl v2` 总线姿态板 × 1（固定占用 **ID 200**，严禁舵机重号） |
+| **主控板** | Radxa Zero 3W / 3E（RK3566）+ 总线扩展板（HAT，含 TLV320AIC3104 音频编解码） |
+| **电源** | NP-F550 2S 锂电池（标称 7.4V / 满电 8.4V）+ 3 路分线板 |
+| **选配传感** | MIPI CSI 广角摄像头、dToF 测距（VL53L5X V2）、麦克风与喇叭 |
+
+### 15 颗舵机 ID 分配表
+
+| 部位 | ID 编号 | 对应关节（按 ID 顺序） |
+| :--- | :--- | :--- |
+| **右腿** | `10 ~ 14` | 右髋偏航 (`right_hip_yaw`) · 右髋侧摆 (`right_hip_roll`) · 右髋俯仰 (`right_hip_pitch`) · 右膝 (`right_knee`) · 右踝 (`right_ankle`) |
+| **左腿** | `20 ~ 24` | 左髋偏航 (`left_hip_yaw`) · 左髋侧摆 (`left_hip_roll`) · 左髋俯仰 (`left_hip_pitch`) · 左膝 (`left_knee`) · 左踝 (`left_ankle`) |
+| **头颈嘴** | `30 ~ 34` | 颈部俯仰 (`neck_pitch`) · 头部俯仰 (`head_pitch`) · 头部偏航 (`head_yaw`) · 头部侧倾 (`head_roll`) · 鸭嘴开合 (`mouth`) |
+
+---
+
+## 复刻教程目录
+
+建议严格按以下顺序施工，避免装机后返工：
+
+1. **[第一章：BOM 物料清单](https://www.google.com/search?q=docs%2F01-bom.md)** — 电子件（15 颗 RD05T、Radxa Zero 3W、IMU、HAT、分线板）、3D 打印与五金轴承（6700K / ET2216）、调试工具清单。
+2. **[第二章：舵机编号](https://www.google.com/search?q=docs%2F02-servo-id.md)** — 使用 **DYNAMIXEL Wizard 2.0** 逐颗修改 ID（10~14 / 20~24 / 30~34）、统一 1 Mbps 波特率与 `Shutdown = 52` 防超压设置。
+3. **[第三章：Microduck 组装](https://www.google.com/search?q=docs%2F03-assembly.md)** — 舵机回中位（`2048`）、躯干与 IMU 刚性固定、单腿模块化装配、摄像头排线「双黑点进座」与合壳前全总线通电自检。
+4. **[第四章：烧录镜像与无屏配网](https://www.google.com/search?q=docs%2F04-flash-os.md)** — `balenaEtcher` 写卡、开机连接 `Microduck-setup` 热点访问 `http://192.168.4.1:8088/connect` 配网、`radxa-zero3.local` 查 IP 与 SSH 登录。
+5. **第五章：零位标定与真机调试** — *(整理中)* 零点校准、IMU trim 与网页遥控端部署。
+6. **[第六章：动作模型训练（可选）](https://www.google.com/search?q=docs%2F06-rl-training.md)** — 基于 RD05T V55 BAM 参数在本地 / 云端 GPU 训练行走、地面拾取、坐/站、翻滚与左/右踢球策略。
+
+---
+
+## 仓库目录结构
+
+```text
+Microduck-RD05T/
+├── training/                 # 干净的 RL 训练工程（mjlab + RD05T V55 BAM 参数）
+│   └── src/mjlab_microduck/actuator/RD05T_BAM_V55.json
+├── cad/                      # (整理中) RD05T 适配版 3D 打印件、STL 与交互式查看器
+├── docs/                     # (整理中) 分章图文教程 Markdown
+└── README.md
+```
+
+---
+
+## RL 训练快速开始（防路径报错版）
+
+> **前提**：仓库路径**不要包含中文或空格**（如 `D:\dev\Microduck-RD05T`），所有命令均在 `training/` 根目录执行。
+
+### 1. 安装依赖
 
 ```powershell
 cd training
 uv sync
-$env:MICRODUCK_ACTUATOR_PROFILE = 'rd05t_m3'
-$env:MICRODUCK_BAM_PARAMS = (Resolve-Path 'src\mjlab_microduck\actuator\RD05T_BAM_V55.json').Path
-$env:WANDB_MODE = 'offline'
-.\.venv\Scripts\python.exe -m mjlab_microduck.train_cli Mjlab-GroundPick-Flat-MicroDuck --env.scene.num-envs 2048 --agent.max-iterations 3000
 ```
+
+*(国内网络可提前设置镜像：`$env:HF_ENDPOINT='https://hf-mirror.com'; $env:UV_INDEX_URL='https://pypi.tuna.tsinghua.edu.cn/simple'`)*
+
+### 2. 启动训练（以地面拾取为例）
+
+**Windows（PowerShell，直接调用虚拟环境 Python 绕过 `uv trampoline` 路径问题）：**
+
+```powershell
+$env:MICRODUCK_ACTUATOR_PROFILE = 'rd05t_m3'
+$env:MICRODUCK_BAM_PARAMS = (Resolve-Path '.\src\mjlab_microduck\actuator\RD05T_BAM_V55.json').Path
+$env:WANDB_MODE = 'offline'
+.\.venv\Scripts\python.exe -m mjlab_microduck.train_cli Mjlab-GroundPick-Flat-MicroDuck --env.scene.num-envs 2048 --agent.max-iterations 3000 --agent.run-name rd05t_gp
+```
+
+**常用动作任务 ID：**
+
+| 动作功能 | 任务 ID (`task_id`) | 建议轮数 | 板子部署槽位 |
+| :--- | :--- | ---: | :--- |
+| 行走 + 站立 | `Mjlab-VelStand-Flat-MicroDuck` | 3000 ~ 5000 | `walk` / `stand` |
+| 地面拾取 | `Mjlab-GroundPick-Flat-MicroDuck` | 3000 | `ground_pick` |
+| 坐下 / 起身 | `Mjlab-SitStand-Flat-MicroDuck` | 4000 ~ 8000 | `sitstand` |
+| 前滚翻 | `Mjlab-Roulade-Flat-MicroDuck` | 6000 ~ 10000 | `roulade` |
+| 左踢 / 右踢球 | `Mjlab-BallKick-Flat-MicroDuck` | 4000 ~ 6000 | `kick_left` / `kick_right` |
+
+> **BAM `actuator` 字段说明**：本地较新环境可直接保留 `"actuator": "rd05t"`；若部分云端或旧版 `bam` 报 `KeyError: 'rd05t'`，将该字段改为 `"xl330"` 即可，不影响其余物理辨识参数。
+
+---
+
+## 致谢与协议
+
+* 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
+* 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
