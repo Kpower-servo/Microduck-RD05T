@@ -1,0 +1,20 @@
+{
+    "kt": 0.42649916906943164,
+    "R": 2.997990454002374,
+    "armature": 0.0015527009096338667,
+    "q_offset": -0.024501165898363916,
+    "command_delay": 0.011610786612368779,
+    "friction_base": 0.01601117737230788,
+    "friction_stribeck": 0.005567683698837107,
+    "load_friction_motor": 0.1746722685001585,
+    "load_friction_external": 0.10098626521263313,
+    "load_friction_motor_stribeck": 3.9181068123425415e-05,
+    "load_friction_external_stribeck": 0.08001480302362307,
+    "load_friction_motor_quad": 0.004389128645282911,
+    "load_friction_external_quad": 0.008430422258757297,
+    "dtheta_stribeck": 0.31137106843931456,
+    "alpha": 8.425713205469172,
+    "friction_viscous": 0.007115850306616673,
+    "model": "m6",
+    "actuator": "xl330"
+}
