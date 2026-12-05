@@ -104,10 +104,21 @@ $env:WANDB_MODE = 'offline'
 
 ---
 
+## 硬件与软件兼容性
+
+| 部件 / 模块 | 状态 | 说明 |
+| :--- | :---: | :--- |
+| **Kpower RD05T** | 已验证 | DYNAMIXEL Protocol 2.0，1 Mbps（ID `10–14` / `20–24` / `30–34`） |
+| **Radxa Zero 3W** | 已验证 | RK3566，`/dev/ttyS2`，含 `robotd` 与 `duck-rc` |
+| **Radxa Zero 3E** | 待独立验证 | 同 RK3566 架构，无线配网脚本未在 3E 独立实测 |
+| **imu_to_dxl v2** | 已验证 | 总线固定 ID `200`，DXL 2.0 协议 |
+| **ONNX 策略库** | 已验证 | 基于 `RD05T_BAM_2026-11-20-V55.json` 训练 |
+
 ## 致谢与协议
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
-* 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
+* 遵循仓库内 `LICENSE` 与 [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) 开源协议。
+
 
 
 

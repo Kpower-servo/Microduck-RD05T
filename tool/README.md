@@ -69,6 +69,8 @@
 
 ---
 
+> **Shutdown = 52（0x34）保护位与安全说明**：十进制 `52` = 过热（Bit 2, `0x04`）+ 电击（Bit 4, `0x10`）+ 过载（Bit 5, `0x20`），仅关闭 Bit 0 输入电压报错以兼容 2S 满电 8.4V（高于默认 7.0V 阈值），其余三项硬件保护仍生效。**严禁接入 3S（11.1V+）电池或反接供电**，请勿在不明电压下盲抄。
+
 ## 三、Microduck 15 个舵机 ID 完整对照表
 
 <a href='https://kpower-servo.github.io/Microduck-RD05T/tool/microduck_rd05t_3d_id.html'><img src='image/编号图.png' width='380' alt='点击进入 3D 舵机 ID 在线预览'></a>
@@ -114,4 +116,5 @@ eck_pitch` |
 
 
 > **零位标定提示**：装机完成后，建议 3D 打印本目录下的 **[zero_stand_npf550_r3.step](zero_stand_npf550_r3.step)** 零位标定支架，配合 **[servo-web](../servo-web/README.md)** 稳固夹持机身进行辅助零位标定。
+
 

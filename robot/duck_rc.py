@@ -1,8 +1,9 @@
-#!/usr/bin/env python3
-import http.server, json, random, re, socket, subprocess, threading, time
+﻿#!/usr/bin/env python3
+import http.server, json, os, random, re, shutil, socket, subprocess, threading, time
 
 SOCK_PATH = "/run/robotd.sock"
-ROBOTCTL = "/home/spiiling/microduck/target/release/robotctl"
+ROBOTCTL = os.environ.get("ROBOTCTL_PATH") or shutil.which("robotctl") or "/home/spiiling/microduck/target/release/robotctl"
+RC_TOKEN = os.environ.get("DUCK_RC_TOKEN", "").strip()
 ALSA_CARD = "1"
 ALSA_CONTROLS = ("Line DAC", "Mono DAC", "HP DAC", "HPCOM DAC")
 ALSA_MAX = 118
@@ -224,6 +225,8 @@ HTML = """<!doctype html>
 </div>
 
 <script>
+const _rcTok = new URLSearchParams(location.search).get("token") || "";
+if (_rcTok) { const _f = window.fetch; window.fetch = (u, o={}) => _f(u, {...o, headers: {...(o.headers||{}), "X-RC-Token": _rcTok}}); }
 let target = {vx:0, vy:0, vyaw:0}, dragging = false, lastVol = 93, volTimer = null;
 let wheeeTimer = null, wheeeHeartbeat = null, wheeeActive = false, quackPressed = false;
 let autoVoiceEnabled = true;
@@ -624,6 +627,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(b)
     def do_POST(self):
         global last_hb, wheee_holding, wheee_last_beat, random_voice_enabled
+        if RC_TOKEN and self.headers.get("X-RC-Token", "") != RC_TOKEN and f"token={RC_TOKEN}" not in self.path:
+            return self._json(401, {"ok": False, "msg": "未授权：请在网址末尾附带 ?token=口令"})
         n = int(self.headers.get("Content-Length", "0"))
         body = self.rfile.read(n) if n > 0 else b"{}"
         if self.path == "/api/move":
