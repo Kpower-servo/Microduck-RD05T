@@ -1,4 +1,4 @@
-﻿<p align='center'><a href='https://www.kpower.com/rd05t_servo'><img src='tool/image/主题图.jpg' width='100%' alt='Microduck-RD05T · Kpower RD05T 15-DOF Bipedal Robot'></a></p>
+﻿<p align='center'><a href='https://detail.1688.com/offer/1082673781982.html?share_token=o0RLLmU19wKkrei5WBmiU+RFfEZdcRNrF8Rrfq1pX4U4hvS0oxgAIQ%3D%3D&__share_id=a092f6a0-2f7a-47e4-a696-14d94d5996c9&rpg-cnt=share.offerDetail&offerId=1082673781982&__zhi_token=TuR0GUJ30Nuan&spm=a262eq.8992535%2F20261205.5103953.0&forcePC=1796465236498'><img src='tool/image/主题图.jpg' width='100%' alt='Microduck-RD05T · Kpower RD05T 15-DOF Bipedal Robot'></a></p>
 
 <p align='center'><a href='README.md'>中文</a> | <b>English</b></p>
 
@@ -122,4 +122,5 @@ $env:WANDB_MODE = 'offline'
 - Base robot design and RL framework: [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 - Web servo calibration bench upstream: [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica)
 - Released under the `LICENSE` and [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) terms in this repository.
+
 
