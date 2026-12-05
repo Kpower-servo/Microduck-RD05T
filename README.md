@@ -35,14 +35,11 @@
 建议严格按以下顺序施工，避免装机后返工：
 
 1. **[第一章：BOM 物料清单](BOM/README.md)** — 电子件（15 颗 RD05T、Radxa Zero 3W、IMU、HAT、分线板）、3D 打印与五金轴承（6700K / ET2216）、调试工具清单。
-2. **[第二章：舵机编号](tool/README.md)** — 使用 **DYNAMIXEL Wizard 2.0** 逐颗修改 ID（10~14 / 20~24 / 30~34）、统一 1 Mbps 波特率与 `Shutdown = 52` 防超压设置。
-3. **[第三章：Microduck 组装](docs/03-assembly.md)** — 舵机回中位（`2048`）、躯干与 IMU 刚性固定、单腿模块化装配、摄像头排线「双黑点进座」与合壳前全总线通电自检。
-4. **[第四章：烧录镜像与无屏配网](docs/04-flash-os.md)** — `balenaEtcher` 写卡、开机连接 `MicroDuck-Setup` 热点访问 `http://192.168.4.1:8088/connect` 配网、`radxa-zero3.local` 查 IP 与 SSH 登录。
-5. **第五章：零位标定与真机调试** — *(整理中)* 零点校准、IMU trim 与网页遥控端部署。
-6. **[第六章：动作模型训练（可选）](docs/06-rl-training.md)** — 基于 RD05T V55 BAM 参数在本地 / 云端 GPU 训练行走、地面拾取、坐/站、翻滚与左/右踢球策略。
-
----
-
+2. **[第二章：舵机编号](tool/README.md)** — 使用 **DYNAMIXEL Wizard 2.0** 逐颗修改 ID（`10–14` / `20–24` / `30–34`）、统一 1 Mbps 波特率与 `Shutdown = 52` 防超压设置。
+3. **[第三章：Microduck 组装](3D-CAD/README.md)** — RD05T 适配版 3D 打印件清单、舵机回中位（`2048`）、躯干与 IMU 刚性固定、单腿模块化装配与合壳前全总线通电自检。
+4. **第四章：烧录镜像与无屏配网** — 使用 `balenaEtcher` 写卡、开机连接 `MicroDuck-Setup` 热点访问 `http://192.168.4.1:8088/connect` 配网、`radxa-zero3.local` 查 IP 与 SSH 登录。
+5. **[第五章：零位标定与真机调试](servo-web/README.md)** — 使用 **[servo-web 网页调试台](servo-web/README.md)** 完成一键折叠零位校准，并通过 **[板端运行环境与遥控台](robot/README.md)** 进行实机调参、IMU trim 与无线网页遥控。
+6. **[第六章：动作模型训练（可选）](training/)** — 基于 **[RD05T V55 BAM 辨识参数](RD05T-BAM/README.md)** 在本地 / 云端 GPU 训练行走、地面拾取、坐/站、翻滚与左/右踢球策略（预训练模型见 **[ONNX 模型库](ONNX/README.md)**）。
 ## 舵机网页调试与零位校准台（servo-web）
 
 配套提供基于 [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica) 适配 **Kpower RD05T（DXL 2.0）** 的网页调试台，支持 15 轴实时滑块、50 Hz 状态回读、3D 鸭子同步跟随、官方姿势对比与一键折叠零位校准：
@@ -106,6 +103,7 @@ $env:WANDB_MODE = 'offline'
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 * 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
+
 
 
 
