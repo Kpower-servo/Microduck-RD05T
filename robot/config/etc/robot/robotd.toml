@@ -1,0 +1,29 @@
+[board]
+version = "zero3"
+
+[bus]
+port = "/dev/ttyS2"
+
+[policy]
+head_lowpass = 0.9
+ground_pick_gain_ratio = 1.0
+ground_pick_period = 4.0
+legs_lowpass = 0.7
+walk = "/home/spiiling/velstand.onnx"
+gain = 200
+action_scale = 0.75
+standing_gain_ratio = 1.0
+enabled = true
+mode = "walk"
+
+[pickup]
+
+[audio]
+
+
+[idle]
+enabled = true
+glance_yaw = 0.25
+tilt_roll = 0.08
+move_min_s = 0.6
+move_s_per_rad = 1.8

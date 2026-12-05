@@ -1,0 +1,22 @@
+# Settings changed on this robot, layered over /etc/robot/robotd.toml key by key.
+# Change them with `robotctl configure`. This file survives OS updates; that one does not.
+# Moved out of the base config when this robot first ran a release with layers.
+
+[audio]
+pet_detect = true
+pet_model = "/home/spiiling/microduck/pet-detect/models/pet_detect.onnx"
+enabled = true
+
+[bus]
+fast_sync_read = true
+
+[pickup]
+enabled = false
+
+[policy]
+ground_pick = "/home/spiiling/2026-12-01_16-14-31_rd05t_v55_gp_1201_1614.onnx"
+roulade = "/home/spiiling/roulade.onnx"
+sitstand = "/home/spiiling/alpha_sitstand.onnx"
+stand = "/home/spiiling/velstand.onnx"
+kick_left = "/home/spiiling/ball_kick_left.onnx"
+kick_right = "/home/spiiling/ball_kick_right.onnx"
