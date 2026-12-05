@@ -6,7 +6,7 @@
 
 | 文件 / 目录 | 说明 |
 | :--- | :--- |
-| **`microduck_rd05t_3d_id.html`** | 交互式 3D 装配与舵机 ID 查看器（下载后双击用浏览器打开，可 360° 查看 15 颗 RD05T 与 IMU 200 的空间位置和编号） |
+| **`microduck_rd05t_3d_id.html`** | 交互式 3D 装配与舵机 ID 查看器（[点击在线 3D 预览](https://kpower-servo.github.io/Microduck-RD05T/tool/microduck_rd05t_3d_id.html)，或下载后本地打开，可 360° 查看 15 颗 RD05T 与 IMU 200 的空间位置和编号） |
 | **`RD05T-Servo/`** | Kpower RD05T 官方规格书 PDF 与 3D 外形图（`.stp`），供二次开发与结构改装参考 |
 | **`image/`** | DYNAMIXEL Wizard 2.0 编号配置步骤截图（`步骤一.png` ～ `步骤三.png`） |
 
@@ -101,5 +101,6 @@ eck_pitch` |
 * **严禁同时接两颗未改号的舵机**：出厂默认 ID 均为 `1`，改号阶段务必坚持“一颗一颗来”。
 * **全部改完后整体复检**：将改好号的舵机串联到同一总线，在 DYNAMIXEL Wizard 2.0 中按 `1 Mbps` 一次性 **`Scan`**，确认 `10~14`、`20~24`、`30~34` 全部在线、无漏号、无重号。
 * **关于机械零位**：本步骤只完成 ID、波特率与 Shutdown 配置；装连杆前请将全部舵机回中位（`Goal Position = 2048`），最终零位将在装机后统一校准。
+
 
 
