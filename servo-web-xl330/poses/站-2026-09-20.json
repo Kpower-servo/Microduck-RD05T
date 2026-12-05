@@ -1,0 +1,96 @@
+{
+ "name": "站",
+ "time": "2026-09-20 01:49",
+ "rows": [
+  {
+   "id": 20,
+   "joint": "left_hip_yaw",
+   "pos": 2376,
+   "deg": 28.8
+  },
+  {
+   "id": 21,
+   "joint": "left_hip_roll",
+   "pos": 2007,
+   "deg": -3.6
+  },
+  {
+   "id": 22,
+   "joint": "left_hip_pitch",
+   "pos": 2370,
+   "deg": 28.3
+  },
+  {
+   "id": 23,
+   "joint": "left_knee",
+   "pos": 1701,
+   "deg": -30.5
+  },
+  {
+   "id": 24,
+   "joint": "left_ankle",
+   "pos": 1438,
+   "deg": -53.6
+  },
+  {
+   "id": 30,
+   "joint": "neck_pitch",
+   "pos": 1318,
+   "deg": -64.2
+  },
+  {
+   "id": 31,
+   "joint": "head_pitch",
+   "pos": 1455,
+   "deg": -52.1
+  },
+  {
+   "id": 32,
+   "joint": "head_yaw",
+   "pos": 2006,
+   "deg": -3.7
+  },
+  {
+   "id": 33,
+   "joint": "head_roll",
+   "pos": 2082,
+   "deg": 3.0
+  },
+  {
+   "id": 34,
+   "joint": "mouth",
+   "pos": 2058,
+   "deg": 0.9
+  },
+  {
+   "id": 10,
+   "joint": "right_hip_yaw",
+   "pos": 1963,
+   "deg": -7.5
+  },
+  {
+   "id": 11,
+   "joint": "right_hip_roll",
+   "pos": 2047,
+   "deg": -0.1
+  },
+  {
+   "id": 12,
+   "joint": "right_hip_pitch",
+   "pos": 1348,
+   "deg": -61.5
+  },
+  {
+   "id": 13,
+   "joint": "right_knee",
+   "pos": 2044,
+   "deg": -0.4
+  },
+  {
+   "id": 14,
+   "joint": "right_ankle",
+   "pos": 2609,
+   "deg": 49.3
+  }
+ ]
+}
