@@ -52,17 +52,19 @@
 
 ## 仓库目录结构
 
-```text
-Microduck-RD05T/
-├── training/                 # 干净的 RL 训练工程（mjlab + RD05T V55 BAM 参数）
-│   └── src/mjlab_microduck/actuator/RD05T_BAM_V55.json
-├── 3D-CAD/                      # (整理中) RD05T 适配版 3D 打印件、STL 与交互式查看器
-├── docs/                     # (整理中) 分章图文教程 Markdown
-└── README.md
 ```
-
----
-
+text
+Microduck-RD05T/
+├── 3D-CAD/          # RD05T 适配版 3D 打印件（28 个 STL）与装配说明
+├── BOM/             # 电子件、轴承五金与 3D 打印物料清单及实拍配图
+├── ONNX/            # 真机已验证的 RL 策略模型（行走、拾取、坐/站、翻滚、左右踢球）
+├── RD05T-BAM/       # Kpower RD05T 台架原始采样数据与 V55 BAM 拟合参数
+├── robot/           # Radxa Zero 3W 板端控制源码、实机配置与网页遥控台 (duck_rc.py)
+├── servo-web/       # RD05T / XL330 网页调试与一键零位校准台
+├── tool/            # 舵机编号教程、在线 3D ID 查看器、RD05T 规格书与零位标定支架
+├── training/        # RL 训练工程（mjlab + RD05T V55 BAM 参数）
+└── README.md        # 仓库主页与复刻总导航
+```
 ## RL 训练快速开始
 
 > **前提**：仓库路径**不要包含中文或空格**（如 `D:\dev\Microduck-RD05T`），所有命令均在 `training/` 根目录执行。
@@ -105,6 +107,7 @@ $env:WANDB_MODE = 'offline'
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 * 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
+
 
 
 
