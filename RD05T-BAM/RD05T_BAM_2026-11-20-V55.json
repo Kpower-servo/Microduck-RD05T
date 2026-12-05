@@ -1,0 +1,20 @@
+{
+  "kt": 0.3456973324551452,
+  "R": 2.1710433652903185,
+  "armature": 0.0015293970869621684,
+  "q_offset": -0.011876061779285157,
+  "command_delay": 0.00987476724355524,
+  "friction_base": 0.009880162905189165,
+  "friction_stribeck": 1.4607830211186376e-05,
+  "load_friction_motor": 0.3202707866947668,
+  "load_friction_external": 0.12445827654449416,
+  "load_friction_motor_stribeck": 0.0015268031292731844,
+  "load_friction_external_stribeck": 0.1453330472597898,
+  "load_friction_motor_quad": 0.0045545312152206665,
+  "load_friction_external_quad": 0.00591223425828544,
+  "dtheta_stribeck": 0.2598202618889911,
+  "alpha": 3.4501987451051055,
+  "friction_viscous": 0.007530276469949312,
+  "model": "m6",
+  "actuator": "rd05t"
+}
