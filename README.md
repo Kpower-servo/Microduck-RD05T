@@ -28,7 +28,7 @@
 
 > **交互式 3D 舵机 ID 查看器**：[点击在线 3D 预览](https://kpower-servo.github.io/Microduck-RD05T/tool/microduck_rd05t_3d_id.html)（可 360° 核对 15 颗 RD05T 与 IMU 200 位置）
 
-<a href='https://kpower-servo.github.io/Microduck-RD05T/tool/microduck_rd05t_3d_id.html'><img src='tool/image/编号图.png' width='380' alt='点击进入 3D 舵机 ID 在线预览'></a>
+<table><tr><td align='center'><a href='https://kpower-servo.github.io/Microduck-RD05T/tool/microduck_rd05t_3d_id.html'><img src='tool/image/编号图.png' height='420' alt='点击进入 3D 舵机 ID 在线预览'></a><br><sub>点击图片进入 3D 舵机 ID 在线预览</sub></td><td align='center'><img src='tool/image/演示视频.gif' height='420' alt='RD05T Microduck 真机演示'><br><sub>RD05T Microduck 真机演示</sub></td></tr></table>
 
 ## 复刻教程目录
 
@@ -98,6 +98,7 @@ $env:WANDB_MODE = 'offline'
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 * 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
+
 
 
 
