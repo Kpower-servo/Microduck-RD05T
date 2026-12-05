@@ -8,7 +8,7 @@
 
 ---
 
-[../tool/image/调试台.png]
+<img src='../tool/image/调试台.png' width='780' alt='RD05T 舵机网页调试台'>
 
 ## 核心功能
 
@@ -148,4 +148,5 @@ python3 readpose.py --port /dev/ttyS2
 
 * 原版 `servo-web` 作者：**[@fanhao375 / microduck-replica](https://github.com/fanhao375/microduck-replica)**
 * 上游机器人本体与 3D 模型：**[Pollen Robotics / microduck_rl](https://github.com/pollen-robotics/microduck_rl)**
+
 
