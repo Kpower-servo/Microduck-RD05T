@@ -106,6 +106,8 @@ python3 readpose.py --port /dev/ttyS2
 
 ## 推荐零位校准流程（官方折叠法）
 
+> **辅助标定支架提示**：复刻玩家在标定时可预先 3D 打印本仓库提供的 **[零位标定支架（tool/zero_stand_npf550_r3.step）](../tool/zero_stand_npf550_r3.step)**（已适配 NP-F550 电池），用于在标定时稳固夹持机身进行辅助零位校准。
+
 1. 全部关闭扭矩，将机器人按 3D 界面叠加的「校准用折叠」姿态稳稳趴在平桌上：
    * 髋 yaw / roll 摆正，大腿用直角尺摆至与躯干垂直；
    * 脚板与小腿呈 90° 直角，膝盖向内折至脚踝刚好轻触大腿舵机；
@@ -148,5 +150,6 @@ python3 readpose.py --port /dev/ttyS2
 
 * 原版 `servo-web` 作者：**[@fanhao375 / microduck-replica](https://github.com/fanhao375/microduck-replica)**
 * 上游机器人本体与 3D 模型：**[Pollen Robotics / microduck_rl](https://github.com/pollen-robotics/microduck_rl)**
+
 
 

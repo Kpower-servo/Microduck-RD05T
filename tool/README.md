@@ -9,6 +9,7 @@
 | **`microduck_rd05t_3d_id.html`** | 交互式 3D 装配与舵机 ID 查看器（[点击在线 3D 预览](https://kpower-servo.github.io/Microduck-RD05T/tool/microduck_rd05t_3d_id.html)，或下载后本地打开，可 360° 查看 15 颗 RD05T 与 IMU 200 的空间位置和编号） |
 | **`RD05T-Servo/`** | Kpower RD05T 官方规格书 PDF 与 3D 外形图（`.stp`），供二次开发与结构改装参考 |
 | **`image/`** | DYNAMIXEL Wizard 2.0 编号配置步骤截图（`步骤一.png` ～ `步骤三.png`） |
+| **`zero_stand_npf550_r3.step`** | **零位标定辅助支架（适配 NP-F550 电池）**，复刻玩家可提前 3D 打印，在零位标定时用于稳固夹持机身进行辅助定位 |
 
 ---
 
@@ -109,4 +110,8 @@ eck_pitch` |
 
 
 
+
+
+
+> **零位标定提示**：装机完成后，建议 3D 打印本目录下的 **[zero_stand_npf550_r3.step](zero_stand_npf550_r3.step)** 零位标定支架，配合 **[servo-web](../servo-web/README.md)** 稳固夹持机身进行辅助零位标定。
 
