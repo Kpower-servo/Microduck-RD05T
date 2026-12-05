@@ -31,7 +31,7 @@
 建议严格按以下顺序施工，避免装机后返工：
 
 1. **[第一章：BOM 物料清单](BOM/README.md)** — 电子件（15 颗 RD05T、Radxa Zero 3W、IMU、HAT、分线板）、3D 打印与五金轴承（6700K / ET2216）、调试工具清单。
-2. **[第二章：舵机编号](docs/02-servo-id.md)** — 使用 **DYNAMIXEL Wizard 2.0** 逐颗修改 ID（10~14 / 20~24 / 30~34）、统一 1 Mbps 波特率与 `Shutdown = 52` 防超压设置。
+2. **[第二章：舵机编号](tool/README.md)** — 使用 **DYNAMIXEL Wizard 2.0** 逐颗修改 ID（10~14 / 20~24 / 30~34）、统一 1 Mbps 波特率与 `Shutdown = 52` 防超压设置。
 3. **[第三章：Microduck 组装](docs/03-assembly.md)** — 舵机回中位（`2048`）、躯干与 IMU 刚性固定、单腿模块化装配、摄像头排线「双黑点进座」与合壳前全总线通电自检。
 4. **[第四章：烧录镜像与无屏配网](docs/04-flash-os.md)** — `balenaEtcher` 写卡、开机连接 `MicroDuck-Setup` 热点访问 `http://192.168.4.1:8088/connect` 配网、`radxa-zero3.local` 查 IP 与 SSH 登录。
 5. **第五章：零位标定与真机调试** — *(整理中)* 零点校准、IMU trim 与网页遥控端部署。
@@ -94,6 +94,7 @@ $env:WANDB_MODE = 'offline'
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 * 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
+
 
 
 
