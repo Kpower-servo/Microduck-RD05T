@@ -1,4 +1,4 @@
-<p align='center'><a href='https://www.kpower.com/rd05t_servo'><img src='tool/image/主题图.jpg' width='100%' alt='Microduck-RD05T · Kpower RD05T 15-DOF Bipedal Robot'></a></p>
+﻿<p align='center'><a href='https://www.kpower.com/rd05t_servo'><img src='tool/image/主题图.jpg' width='100%' alt='Microduck-RD05T · Kpower RD05T 15-DOF Bipedal Robot'></a></p>
 
 <p align='center'><a href='README.md'>中文</a> | <b>English</b></p>
 
@@ -107,8 +107,18 @@ $env:WANDB_MODE = 'offline'
 
 ---
 
+## Hardware & Software Compatibility
+
+| Component / Module | Status | Notes |
+| :--- | :---: | :--- |
+| **Kpower RD05T** | Verified | DYNAMIXEL Protocol 2.0, 1 Mbps (IDs `10–14` / `20–24` / `30–34`) |
+| **Radxa Zero 3W** | Verified | RK3566, `/dev/ttyS2`, tested with `robotd` & `duck-rc` |
+| **Radxa Zero 3E** | Unverified | Same RK3566 SoC; Wi-Fi provisioning not independently tested |
+| **imu_to_dxl v2** | Verified | Fixed bus ID `200`, DXL 2.0 protocol |
+| **ONNX Policies** | Verified | Trained with `RD05T_BAM_2026-11-20-V55.json` |
+
 ## Acknowledgements & License
 
 - Base robot design and RL framework: [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 - Web servo calibration bench upstream: [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica)
-- Released under the `LICENSE` and `LICENSE-MODELS.md` terms in this repository.
+- Released under the `LICENSE` and [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) terms in this repository.
