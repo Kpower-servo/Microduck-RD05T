@@ -1,4 +1,4 @@
-# 01-XL330-M288-T（RD05T 适配版 3D 打印结构件）
+﻿# 3D-CAD（RD05T 适配版 3D 打印结构件）
 
 本目录包含适配 **Kpower RD05T**（兼容 XL330-M288-T 安装尺寸）的 Microduck 整机 3D 打印结构件，结构基于社区开源复刻模型优化，已结合实机装配与强化学习测试验证。
 
@@ -64,3 +64,4 @@
 | 23 | 踝关节固定件 | ×2 | Ankle joint mount |
 | 24 | 躯干舵机底座 | ×1 | Torso servo base |
 | 25 | 颈部连接件 | ×2 | Neck connector |
+
