@@ -1,5 +1,7 @@
 ﻿<p align='center'><a href='https://www.kpower.com/rd05t_servo'><img src='tool/image/主题图.jpg' width='100%' alt='Microduck-RD05T · Kpower RD05T 15-DOF Bipedal Robot'></a></p>
 
+<p align='center'><b>中文</b> | <a href='README_EN.md'>English</a></p>
+
 # Microduck-RD05T
 
 基于 [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck_rl) 开源项目适配 **Kpower RD05T**（15 自由度串口总线舵机）的双足机器人复刻指南、BAM 辨识参数与强化学习（RL）训练工程。
@@ -53,7 +55,6 @@
 ## 仓库目录结构
 
 ```
-text
 Microduck-RD05T/
 ├── 3D-CAD/          # RD05T 适配版 3D 打印件（28 个 STL）与装配说明
 ├── BOM/             # 电子件、轴承五金与 3D 打印物料清单及实拍配图
@@ -107,6 +108,7 @@ $env:WANDB_MODE = 'offline'
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 * 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
+
 
 
 
