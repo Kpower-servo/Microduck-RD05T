@@ -2,7 +2,7 @@
 
 <p align='center'><b>中文</b> | <a href='README_EN.md'>English</a></p>
 
-# Microduck-RD05T
+<h1 align="center">Microduck-RD05T</h1>
 
 基于 [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck_rl) 开源项目适配 **Kpower RD05T**（15 自由度串口总线舵机）的双足机器人复刻指南、BAM 辨识参数与强化学习（RL）训练工程。
 
@@ -118,6 +118,7 @@ $env:WANDB_MODE = 'offline'
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 * 遵循仓库内 `LICENSE` 与 [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) 开源协议。
+
 
 
 

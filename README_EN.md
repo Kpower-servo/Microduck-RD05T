@@ -2,7 +2,7 @@
 
 <p align='center'><a href='README.md'>中文</a> | <b>English</b></p>
 
-# Microduck-RD05T
+<h1 align="center">Microduck-RD05T</h1>
 
 An open-source bipedal robot replication guide, **BAM** actuator identification dataset, and reinforcement learning (RL) training suite adapted for **Kpower RD05T** (15-DOF serial bus servos), based on [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck_rl).
 
@@ -122,3 +122,4 @@ $env:WANDB_MODE = 'offline'
 - Base robot design and RL framework: [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 - Web servo calibration bench upstream: [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica)
 - Released under the `LICENSE` and [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) terms in this repository.
+
