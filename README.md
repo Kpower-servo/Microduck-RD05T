@@ -45,7 +45,7 @@
 Microduck-RD05T/
 ├── training/                 # 干净的 RL 训练工程（mjlab + RD05T V55 BAM 参数）
 │   └── src/mjlab_microduck/actuator/RD05T_BAM_V55.json
-├── 01-XL330-M288-T/                      # (整理中) RD05T 适配版 3D 打印件、STL 与交互式查看器
+├── 3D-CAD/                      # (整理中) RD05T 适配版 3D 打印件、STL 与交互式查看器
 ├── docs/                     # (整理中) 分章图文教程 Markdown
 └── README.md
 ```
@@ -94,4 +94,5 @@ $env:WANDB_MODE = 'offline'
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 * 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
+
 
