@@ -43,6 +43,14 @@
 
 ---
 
+## 舵机网页调试与零位校准台（servo-web）
+
+配套提供基于 [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica) 适配 **Kpower RD05T（DXL 2.0）** 的网页调试台，支持 15 轴实时滑块、50 Hz 状态回读、3D 鸭子同步跟随、官方姿势对比与一键折叠零位校准：
+
+<a href='servo-web/README.md'><img src='tool/image/调试台.png' width='780' alt='RD05T 舵机网页调试台'></a>
+
+> 完整启动命令与校准步骤见 **[servo-web 使用说明](servo-web/README.md)**。
+
 ## 仓库目录结构
 
 ```text
@@ -98,6 +106,7 @@ $env:WANDB_MODE = 'offline'
 
 * 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 * 遵循仓库内 `LICENSE` 与 `LICENSE-MODELS.md` 开源协议。
+
 
 
 
