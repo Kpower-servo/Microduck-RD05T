@@ -1,4 +1,4 @@
-# servo-web-xl330 · Kpower RD05T / XL330 舵机网页调试与校准台
+﻿# servo-web · Kpower RD05T / XL330 舵机网页调试与校准台
 
 > **致谢与来源说明**  
 > 本工具基于开源作者 **[@fanhao375](https://github.com/fanhao375/microduck-replica)** 开发的 `servo-web`（v0.15.7）移植与适配，由原飞特协议改为 **DYNAMIXEL Protocol 2.0** 协议以支持 **Kpower RD05T / XL330** 舵机，特此感谢原作者的开源工作！  
@@ -57,7 +57,7 @@
 ### 1. 安装依赖
 
 ```bash
-cd servo-web-xl330
+cd servo-web
 pip install -r requirements.txt
 ```
 
