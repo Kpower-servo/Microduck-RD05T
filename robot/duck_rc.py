@@ -715,5 +715,29 @@ class Handler(http.server.BaseHTTPRequestHandler):
 threading.Thread(target=loop, daemon=True).start()
 threading.Thread(target=state_watcher, daemon=True).start()
 threading.Thread(target=random_voice_loop, daemon=True).start()
-print("MicroDuck 手机遥控已启动 -> 请用手机/电脑浏览器打开: http://172.16.20.85:8090")
+def _get_local_ips():
+    ips = []
+    try:
+        out = subprocess.check_output(["hostname", "-I"], text=True, timeout=2).strip()
+        for ip in out.split():
+            if ":" not in ip and not ip.startswith("127.") and ip not in ips:
+                ips.append(ip)
+    except Exception:
+        pass
+    if not ips:
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("8.8.8.8", 80))
+            ip = s.getsockname()[0]
+            s.close()
+            if ip and not ip.startswith("127."):
+                ips.append(ip)
+        except Exception:
+            pass
+    return ips
+
+_ips = _get_local_ips()
+_host = socket.gethostname()
+_urls = [f"http://{ip}:8090" for ip in _ips] + [f"http://{_host}.local:8090"]
+print("MicroDuck 手机遥控已启动 -> 请用手机/电脑浏览器打开: " + " 或 ".join(_urls), flush=True)
 http.server.ThreadingHTTPServer(("0.0.0.0", 8090), Handler).serve_forever()
