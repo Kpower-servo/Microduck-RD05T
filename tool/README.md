@@ -70,6 +70,10 @@
 
 ## 三、Microduck 15 个舵机 ID 完整对照表
 
+<a href='https://kpower-servo.github.io/Microduck-RD05T/tool/microduck_rd05t_3d_id.html'><img src='image/编号图.png' width='380' alt='点击进入 3D 舵机 ID 在线预览'></a>
+
+> 点击上方图片即可进入交互式 3D 舵机 ID 在线预览
+
 > 装机时可同步打开本目录下的 **`microduck_rd05t_3d_id.html`** 对照三维空间位置核对。
 
 | 所属部位 | ID 编号 | 关节中文名 | 代码键名 |
@@ -101,6 +105,7 @@ eck_pitch` |
 * **严禁同时接两颗未改号的舵机**：出厂默认 ID 均为 `1`，改号阶段务必坚持“一颗一颗来”。
 * **全部改完后整体复检**：将改好号的舵机串联到同一总线，在 DYNAMIXEL Wizard 2.0 中按 `1 Mbps` 一次性 **`Scan`**，确认 `10~14`、`20~24`、`30~34` 全部在线、无漏号、无重号。
 * **关于机械零位**：本步骤只完成 ID、波特率与 Shutdown 配置；装连杆前请将全部舵机回中位（`Goal Position = 2048`），最终零位将在装机后统一校准。
+
 
 
 
