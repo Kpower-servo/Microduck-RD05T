@@ -1,0 +1,13 @@
+[Unit]
+Description=MicroDuck Web RC
+After=network.target robotd.service
+Wants=robotd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /home/spiiling/duck_rc.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
