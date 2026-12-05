@@ -8,7 +8,7 @@
 
 | 序号 | 物料名称 | 型号与规格 | 数量 | 备注 / 用途 | 采购 / 替换说明 | 实物参考 |
 | :---: | :--- | :--- | :---: | :--- | :--- | :---: |
-| 1 | **串口总线舵机** | Kpower RD05T，DYNAMIXEL Protocol 2.0 协议，1 Mbps 波特率，2S 供电（额定电压范围 3.6~8.4V） | 15 | 左腿 ID `20~24`、右腿 ID `10~14`、颈/头/嘴 ID `30~34`，共 15 个自由度 | 驱动关节运动，同时承担结构支撑作用 | <img src="images/RD05T.JPEG" width="80" alt="RD05T" /> |
+| 1 | [**串口总线舵机**](https://item.taobao.com/item.htm?abbucket=9&id=1081652218038&mi_id=0000bP8SUQy5fE-jp02VlZEs5_z7xcO8tCM1UMtF6z3eBrw&ns=1&priceTId=213e033017961141582661146e1ff6&spm=a21n57.1.hoverItem.2&utparam=%7B%22aplus_abtest%22%3A%221d1fca2d15671a271482ed068ee1d918%22%7D&xxc=taobaoSearch) | Kpower RD05T，DYNAMIXEL Protocol 2.0 协议，1 Mbps 波特率，2S 供电（额定电压范围 3.6~8.4V） | 15 | 左腿 ID `20~24`、右腿 ID `10~14`、颈/头/嘴 ID `30~34`，共 15 个自由度 | 驱动关节运动，同时承担结构支撑作用 | <img src="images/RD05T.JPEG" width="80" alt="RD05T" /> |
 | 2 | **主控板** | Radxa Zero 3（瑞莎 Zero 3W / 3E），RK3566 | 1 | 运行整机控制、步态解算与上位机通信程序 | 3W 自带 Wi-Fi / 蓝牙，3E 带以太网口；二者引脚兼容，推荐 Zero 3W | <img src="images/Radxa%20Zero%203W.PNG" width="80" alt="Radxa Zero 3W" /> |
 | 3 | **MicroSD 存储卡** | 32GB 高速卡（UHS-I、Class 10 及以上） | 1 | 烧写系统镜像，存放控制程序与标定参数 | 建议选 A1 / A2 应用性能等级卡，避免低速卡导致系统卡顿 | <img src="images/TF卡.PNG" width="80" alt="TF卡" /> |
 | 4 | **IMU 姿态模块** | `imu_to_dxl v2` 总线姿态板，总线 ID `200` | 1 | 挂载在与舵机相同的串行总线上，提供机身姿态反馈 | 须与舵机共用总线，确认出厂 ID 为 `200`，避免与其他节点冲突 | <img src="images/IMU.PNG" width="80" alt="IMU" /> |
