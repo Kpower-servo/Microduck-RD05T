@@ -34,7 +34,7 @@
    * 勾选 **`57600 bps`** 与 **`1000000 bps`（1 Mbps）**（两档都勾上，出厂与目标波特率不同）
    * 点击 `OK` 保存设置。
 
-   [image/步骤一.png]
+   <p align="center"><img src="image/步骤一.png" width="720" /></p>
 
    
 
@@ -44,13 +44,13 @@
 7. **修改 ID、波特率与 Shutdown 保护**：
    * 在 **`Dashboard`**（或控制表）中将 **`ID`（地址 `7`）** 改为目标编号（例如 `10`），将 **`Baud Rate (Bus)`（地址 `8`）** 设为 **`1 Mbps`（值 `3`）**，点击 **`Save`** 保存。
 
-   [image/步骤二.png]
+   <p align="center"><img src="image/步骤二.png" width="720" /></p>
 
    
 
    * 切换到 **`Control Table`**，找到 **`Shutdown`（地址 `63`）**，将十进制值修改为 **`52`**（十六进制 `0x34`，取消勾选 `Bit 0 Input voltage error`，避免 2S 满电瞬时压尖误触发超压保护关机）并保存。
 
-   [image/步骤三.png]
+   <p align="center"><img src="image/步骤三.png" width="720" /></p>
 
    
 
@@ -101,4 +101,5 @@ eck_pitch` |
 * **严禁同时接两颗未改号的舵机**：出厂默认 ID 均为 `1`，改号阶段务必坚持“一颗一颗来”。
 * **全部改完后整体复检**：将改好号的舵机串联到同一总线，在 DYNAMIXEL Wizard 2.0 中按 `1 Mbps` 一次性 **`Scan`**，确认 `10~14`、`20~24`、`30~34` 全部在线、无漏号、无重号。
 * **关于机械零位**：本步骤只完成 ID、波特率与 Shutdown 配置；装连杆前请将全部舵机回中位（`Goal Position = 2048`），最终零位将在装机后统一校准。
+
 
