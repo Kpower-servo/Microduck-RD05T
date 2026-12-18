@@ -1,4 +1,6 @@
-﻿# ONNX 动作策略模型
+﻿**简体中文** | [English](README_EN.md)
+
+# ONNX 动作策略模型
 
 本目录包含可直接部署到 Radxa Zero 3W（`/home/spiiling/`）的 61 维输入 ONNX 动作策略：
 
