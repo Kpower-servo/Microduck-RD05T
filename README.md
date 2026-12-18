@@ -125,6 +125,5 @@ $env:WANDB_MODE = 'offline'
 - 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 - 执行器建模框架：**Rhoban / BAM**
 - `servo-web` 原作者与结构参考：[@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica)
-- 贡献者致谢：[@smilesmile_121](https://gitee.com/smilesmile_121)、[@he-xiaojie666](https://gitee.com/he-xiaojie666)
-- [@xmi603371-sketch](https://github.com/xmi603371-sketch)（RD05T 真机适配与调试、控制/工具适配、文档与维护）
+- 贡献者致谢：[@smilesmile_121](https://gitee.com/smilesmile_121)、[@he-xiaojie666](https://gitee.com/he-xiaojie666)、[@xmi603371-sketch](https://github.com/xmi603371-sketch)
 - 遵循仓库内 `LICENSE` 与 [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) 开源协议。
