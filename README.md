@@ -66,6 +66,9 @@ Microduck-RD05T/
 ├── training/        # RL 训练工程（mjlab + RD05T V55 BAM 参数）
 └── README.md        # 仓库主页与复刻总导航
 ```
+
+> 深圳团队独立方案：[PB405.01 IMU 与配套软件](team-solutions/shenzhen/README.md)；贡献者致谢：[@smilesmile_121](https://gitee.com/smilesmile_121)、[@he-xiaojie666](https://gitee.com/he-xiaojie666)。
+
 ## RL 训练快速开始
 
 > **前提**：仓库路径**不要包含中文或空格**（如 `D:\dev\Microduck-RD05T`），所有命令均在 `training/` 根目录执行。
