@@ -38,20 +38,20 @@ An open-source bipedal robot replication guide, **BAM** actuator identification 
 
 Follow these chapters in order to avoid rework during assembly:
 
-1. **[Chapter 1: Bill of Materials (BOM)](BOM/README.md)** — Electronics (15× RD05T, Radxa Zero 3W, IMU, HAT, power distribution board), 3D-printed parts, bearings/fasteners (`6700K` / `ET2216`), and bench tools.
-2. **[Chapter 2: Servo ID Setup](tool/README.md)** — Configure each servo's ID (`10–14` / `20–24` / `30–34`), 1 Mbps baud rate, and `Shutdown = 52` over-voltage protection via **DYNAMIXEL Wizard 2.0**.
-3. **[Chapter 3: Mechanical Assembly](3D-CAD/README.md)** — RD05T-adapted 3D-printed parts list, centering servos to `2048`, rigid torso & IMU mounting, modular leg assembly, and pre-closure bus self-check.
+1. **[Chapter 1: Bill of Materials (BOM)](BOM/README_EN.md)** — Electronics (15× RD05T, Radxa Zero 3W, IMU, HAT, power distribution board), 3D-printed parts, bearings/fasteners (`6700K` / `ET2216`), and bench tools.
+2. **[Chapter 2: Servo ID Setup](tool/README_EN.md)** — Configure each servo's ID (`10–14` / `20–24` / `30–34`), 1 Mbps baud rate, and `Shutdown = 52` over-voltage protection via **DYNAMIXEL Wizard 2.0**.
+3. **[Chapter 3: Mechanical Assembly](3D-CAD/README_EN.md)** — RD05T-adapted 3D-printed parts list, centering servos to `2048`, rigid torso & IMU mounting, modular leg assembly, and pre-closure bus self-check.
 4. **Chapter 4: OS Flashing & Headless Wi-Fi Setup** — Flash the SD image with `balenaEtcher`, connect to the `MicroDuck-Setup` hotspot, configure Wi-Fi at `http://192.168.4.1:8088/connect`, and SSH via `radxa-zero3.local`.
-5. **[Chapter 5: Zero Calibration & On-Robot Tuning](servo-web/README.md)** — Run one-click fold zero calibration with **[servo-web](servo-web/README.md)**, then tune real-robot parameters, IMU trim, and wireless Web RC in **[robot/](robot/README.md)**.
-6. **[Chapter 6: RL Policy Training (Optional)](training/)** — Train walking, ground pick, sit/stand, roulade, and left/right ball-kick policies on local or cloud GPUs using **[RD05T V55 BAM parameters](RD05T-BAM/README.md)** (pretrained models available in **[ONNX/](ONNX/README.md)**).
+5. **[Chapter 5: Zero Calibration & On-Robot Tuning](servo-web/README_EN.md)** — Run one-click fold zero calibration with **[servo-web](servo-web/README_EN.md)**, then tune real-robot parameters, IMU trim, and wireless Web RC in **[robot/](robot/README_EN.md)**.
+6. **[Chapter 6: RL Policy Training (Optional)](training/)** — Train walking, ground pick, sit/stand, roulade, and left/right ball-kick policies on local or cloud GPUs using **[RD05T V55 BAM parameters](RD05T-BAM/README_EN.md)** (pretrained models available in **[ONNX/](ONNX/README_EN.md)**).
 
 ## Web Servo Bench & Zero-Calibration Tool (`servo-web`)
 
 Adapted from [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica) for **Kpower RD05T (DYNAMIXEL Protocol 2.0)**, featuring 15-axis live sliders, 50 Hz telemetry readback, real-time 3D posture tracking, official keyframe overlay, and one-click fold zero calibration (writing EEPROM `Homing Offset`):
 
-<a href='servo-web/README.md'><img src='tool/image/调试台.png' width='780' alt='RD05T Web Servo Calibration Bench'></a>
+<a href='servo-web/README_EN.md'><img src='tool/image/调试台.png' width='780' alt='RD05T Web Servo Calibration Bench'></a>
 
-> See **[servo-web/README.md](servo-web/README.md)** for startup commands, register maps, and step-by-step calibration instructions.
+> See **[servo-web/README_EN.md](servo-web/README_EN.md)** for startup commands, register maps, and step-by-step calibration instructions.
 
 ## Repository Structure
 
@@ -63,11 +63,14 @@ Microduck-RD05T/
 ├── RD05T-BAM/       # Kpower RD05T benchtop raw sampling datasets & V55 BAM fitted params
 ├── robot/           # Radxa Zero 3W runtime source, tuned configs, and Web RC (duck_rc.py)
 ├── servo-web/       # Web-based RD05T / XL330 debugging & one-click zero-calibration bench
+├── team-solutions/  # Parallel reference solution: PB405.01 IMU hardware/firmware & control software
 ├── tool/            # Servo ID guide, live 3D ID viewer, RD05T datasheet & zero-calib jig
 ├── training/        # Clean RL training workspace (mjlab + RD05T V55 BAM parameters)
 ├── README.md        # Chinese homepage & navigation
 └── README_EN.md     # English homepage & navigation
 ```
+
+> **Parallel Reference Solution**: [PB405.01 IMU Hardware/Firmware & Standalone Software](team-solutions/README.md) (uses a separate bus/ID configuration—do not mix with the mainline RD05T setup).
 
 ## RL Training Quick Start
 
@@ -120,7 +123,8 @@ $env:WANDB_MODE = 'offline'
 ## Acknowledgements & License
 
 - Base robot design and RL framework: [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
+- Actuator dynamics modeling framework: **Rhoban / BAM**
 - Web servo calibration bench upstream: [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica)
+- Contributors: [@smilesmile_121](https://gitee.com/smilesmile_121) , [@he-xiaojie666](https://gitee.com/he-xiaojie666) , 
+- [@xmi603371-sketch](https://github.com/xmi603371-sketch)
 - Released under the `LICENSE` and [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) terms in this repository.
-
-

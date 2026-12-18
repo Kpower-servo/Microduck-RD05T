@@ -44,6 +44,7 @@
 4. **第四章：烧录镜像与无屏配网** — 使用 `balenaEtcher` 写卡、开机连接 `MicroDuck-Setup` 热点访问 `http://192.168.4.1:8088/connect` 配网、`radxa-zero3.local` 查 IP 与 SSH 登录。
 5. **[第五章：零位标定与真机调试](servo-web/README.md)** — 使用 **[servo-web 网页调试台](servo-web/README.md)** 完成一键折叠零位校准，并通过 **[板端运行环境与遥控台](robot/README.md)** 进行实机调参、IMU trim 与无线网页遥控。
 6. **[第六章：动作模型训练（可选）](training/)** — 基于 **[RD05T V55 BAM 辨识参数](RD05T-BAM/README.md)** 在本地 / 云端 GPU 训练行走、地面拾取、坐/站、翻滚与左/右踢球策略（预训练模型见 **[ONNX 模型库](ONNX/README.md)**）。
+
 ## 舵机网页调试与零位校准台（servo-web）
 
 配套提供基于 [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica) 适配 **Kpower RD05T（DXL 2.0）** 的网页调试台，支持 15 轴实时滑块、50 Hz 状态回读、3D 鸭子同步跟随、官方姿势对比与一键折叠零位校准：
@@ -54,7 +55,7 @@
 
 ## 仓库目录结构
 
-```
+```text
 Microduck-RD05T/
 ├── 3D-CAD/          # RD05T 适配版 3D 打印件（28 个 STL）与装配说明
 ├── BOM/             # 电子件、轴承五金与 3D 打印物料清单及实拍配图
@@ -62,12 +63,14 @@ Microduck-RD05T/
 ├── RD05T-BAM/       # Kpower RD05T 台架原始采样数据与 V55 BAM 拟合参数
 ├── robot/           # Radxa Zero 3W 板端控制源码、实机配置与网页遥控台 (duck_rc.py)
 ├── servo-web/       # RD05T / XL330 网页调试与一键零位校准台
+├── team-solutions/  # 独立参考方案：PB405.01 IMU 硬件/固件与配套控制软件
 ├── tool/            # 舵机编号教程、在线 3D ID 查看器、RD05T 规格书与零位标定支架
 ├── training/        # RL 训练工程（mjlab + RD05T V55 BAM 参数）
-└── README.md        # 仓库主页与复刻总导航
+├── README.md        # 仓库主页与复刻总导航（中文）
+└── README_EN.md     # 仓库主页与复刻总导航（English）
 ```
 
-> 深圳团队独立方案：[PB405.01 IMU 与配套软件](team-solutions/shenzhen/README.md)；贡献者致谢：[@smilesmile_121](https://gitee.com/smilesmile_121)、[@he-xiaojie666](https://gitee.com/he-xiaojie666)。
+> **并列参考方案**：[PB405.01 IMU 硬件/固件与独立软件参考方案](team-solutions/README.md)（独立配置，请勿与主线 RD05T 混用）。
 
 ## RL 训练快速开始
 
@@ -119,20 +122,9 @@ $env:WANDB_MODE = 'offline'
 
 ## 致谢与协议
 
-* 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
-* 遵循仓库内 `LICENSE` 与 [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) 开源协议。
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- 原版机器人设计与训练框架：[pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
+- 执行器建模框架：**Rhoban / BAM**
+- `servo-web` 原作者与结构参考：[@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica)
+- 贡献者致谢：[@smilesmile_121](https://gitee.com/smilesmile_121)、[@he-xiaojie666](https://gitee.com/he-xiaojie666)
+- [@xmi603371-sketch](https://github.com/xmi603371-sketch)（RD05T 真机适配与调试、控制/工具适配、文档与维护）
+- 遵循仓库内 `LICENSE` 与 [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) 开源协议。
