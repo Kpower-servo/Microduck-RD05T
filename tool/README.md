@@ -1,4 +1,6 @@
-﻿# 第二章：舵机编号与配套工具（`tool/`）
+﻿**简体中文** | [English](README_EN.md)
+
+# 第二章：舵机编号与配套工具（`tool/`）
 
 本目录包含 **RD05T 版 Microduck** 装机前的配套工具与资料，以及使用 **ROBOTIS DYNAMIXEL Wizard 2.0** 为 15 颗 RD05T 逐颗写号的完整教程。
 
