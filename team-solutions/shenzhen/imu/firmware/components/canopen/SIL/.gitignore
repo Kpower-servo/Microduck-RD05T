@@ -1,0 +1,7 @@
+*.exe
+*.o
+build/
+*.py
+*.bat
+*hdr_test*
+*quick*

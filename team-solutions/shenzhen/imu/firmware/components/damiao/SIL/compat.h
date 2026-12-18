@@ -1,0 +1,7 @@
+#ifndef _DAMIAO_COMPAT_H_
+#define _DAMIAO_COMPAT_H_
+#include <errno.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+#endif
