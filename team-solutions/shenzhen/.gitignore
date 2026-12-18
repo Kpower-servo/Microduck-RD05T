@@ -1,0 +1,30 @@
+# Build and editor output
+**/target/
+**/build/
+**/dist/
+**/node_modules/
+**/__pycache__/
+**/.venv/
+**/.pytest_cache/
+**/.ruff_cache/
+**/Output/
+**/Debug/
+**/Release/
+
+# Compiled files and local run data
+*.py[cod]
+*.o
+*.d
+*.elf
+*.map
+*.hex
+*.exe
+*.tmp
+*.log
+*.pt
+*.wandb
+**/wandb/
+**/logs/
+
+# Exported training policies are not part of the source snapshot
+software/microduck_rl/**/*.onnx
