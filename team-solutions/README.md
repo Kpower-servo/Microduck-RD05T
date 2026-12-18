@@ -1,4 +1,4 @@
-# 深圳团队独立硬件与软件方案
+# PB405.01 IMU 与独立软件参考方案
 
 本目录收录 PB405.01 IMU 板、配套固件，以及一套独立的 Microduck 控制和训练软件。它是与主线并列的参考实现，**不替换或改写主线 RD05T 的 CAD、BOM、教程、servo-web、BAM 参数或 ONNX 策略**。
 
@@ -32,7 +32,7 @@ microduck_rl
 
 ## 与主线 RD05T 方案的差异
 
-| 项目 | 主线 `Microduck-RD05T` | 本目录团队方案 |
+| 项目 | 主线 `Microduck-RD05T` | 本目录参考方案 |
 |---|---|---|
 | 舵机与关节 | 15 颗 RD05T；右腿 `10–14`、左腿 `20–24`、头颈嘴 `30–34` | 软件说明记录的变体使用 ID `1–13`；另有文档出现 `1–14`，关节安装状态也不同，须先核实实机 |
 | IMU | `imu_to_dxl v2`，固定 ID `200` | PB405.01 + BMI088；固件默认 ID `1`、57600 bps，软件文档描述 ID `16` |
@@ -82,7 +82,9 @@ uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 4096
 - AT32 相关许可见 `imu/firmware/Library/AT32_LICENSE.txt`。固件 `components/` 来自 [wei_qin_qin/components](https://gitee.com/wei_qin_qin/components) 的随包源码快照；该子树未发现统一的根级许可证。对外发布前，请确认其各组件的再分发授权及 PCB/固件资料授权。
 - `imu/hardware/` 中的 KiCad、BOM、Gerber 和 PDF 应按硬件资料权利人的授权使用。
 
-## 贡献者
+## 贡献者与致谢
+
+感谢以下两位贡献者的开发与分享：
 
 - IMU 硬件与固件：[@smilesmile_121](https://gitee.com/smilesmile_121)
 - 控制与训练软件：[@he-xiaojie666](https://gitee.com/he-xiaojie666)
