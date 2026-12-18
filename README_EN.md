@@ -125,6 +125,5 @@ $env:WANDB_MODE = 'offline'
 - Base robot design and RL framework: [pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
 - Actuator dynamics modeling framework: **Rhoban / BAM**
 - Web servo calibration bench upstream: [@fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica)
-- Contributors: [@smilesmile_121](https://gitee.com/smilesmile_121) , [@he-xiaojie666](https://gitee.com/he-xiaojie666) , 
-- [@xmi603371-sketch](https://github.com/xmi603371-sketch)
+- Contributors: [@smilesmile_121](https://gitee.com/smilesmile_121) , [@he-xiaojie666](https://gitee.com/he-xiaojie666) , [@xmi603371-sketch](https://github.com/xmi603371-sketch)
 - Released under the `LICENSE` and [training/LICENSE-MODELS.md](training/LICENSE-MODELS.md) terms in this repository.
