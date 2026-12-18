@@ -1,7 +1,0 @@
-# SIL 测试编译产物
-*.exe
-*.o
-*.d
-
-# WorkBuddy 项目数据（记忆、配置等，不入库）
-.workbuddy/
