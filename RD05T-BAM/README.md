@@ -1,3 +1,5 @@
+**简体中文** | [English](README_EN.md)
+
 # Kpower RD05T 执行器 BAM 辨识数据与拟合参数
 
 本目录收录了 **Kpower RD05T** 串口总线舵机的台架原始采样数据集，以及基于 **Rhoban / BAM（Better Actuator Model）** 拟合得到的 **V55（`m6` 模型）** 执行器动力学参数，用于 `mjlab` / MuJoCo 强化学习训练的 Sim-to-Real 对齐。
